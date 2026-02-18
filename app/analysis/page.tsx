@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getPostsByType } from "@/lib/content";
-
+import Container from "@/app/components/Container";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -13,7 +13,8 @@ export default function NewsPage() {
   const posts = getPostsByType("analysis");
 
   return (
-    <main style={{ padding: "40px", fontFamily: "system-ui", maxWidth: 900, margin: "0 auto" }}>
+    <Container>
+
       <a href="/">← Home</a>
       <h1 style={{ marginTop: 16 }}>News</h1>
 
@@ -28,6 +29,6 @@ export default function NewsPage() {
           </article>
         ))}
       </div>
-    </main>
+    </Container>
   );
 }

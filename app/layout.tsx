@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
+import Header from "./components/Header";
+
 
 export const metadata: Metadata = {
   title: {
@@ -48,8 +50,10 @@ export default function RootLayout({
   </>
 )}
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        {children}
-      </body>
+  <Header />
+  {children}
+</body>
+
     </html>
   );
 }

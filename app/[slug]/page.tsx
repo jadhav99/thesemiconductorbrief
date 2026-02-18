@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import { getPostBySlug } from "@/lib/content";
 import type { Metadata } from "next";
+import Container from "@/app/components/Container";
+
 
 export async function generateMetadata({
   params,
@@ -52,15 +54,16 @@ export default async function PostPage({
   if (!post) return notFound();
 
   return (
-    <main style={{ maxWidth: 720, margin: "0 auto", padding: "40px", fontFamily: "system-ui" }}>
-      <a href="/">← Home</a>
+    <Container>
+  <a href="/">← Home</a>
 
-      <h1 style={{ marginTop: 16 }}>{post.title}</h1>
-      <p style={{ color: "#666" }}>
-        {post.type} · {post.date}
-      </p>
+  <h1 style={{ marginTop: 24 }}>{post.title}</h1>
+  <p style={{ color: "#666", marginBottom: 32 }}>
+    {post.type} · {post.date}
+  </p>
 
-      <ReactMarkdown>{post.content}</ReactMarkdown>
-    </main>
+  <ReactMarkdown>{post.content}</ReactMarkdown>
+</Container>
+
   );
 }
